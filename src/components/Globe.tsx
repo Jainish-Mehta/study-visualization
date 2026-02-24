@@ -60,7 +60,7 @@ function Scene({ data, onSelectCity }: { data: any[], onSelectCity: (city: any) 
 
       {/* Elevated Glowing Shell */}
       {heatmapTexture && (
-        <Sphere args={[5.05, 128, 128]}>
+        <Sphere args={[5.05, 64, 64]}>
           <meshStandardMaterial 
             map={heatmapTexture}
             displacementMap={heatmapTexture}

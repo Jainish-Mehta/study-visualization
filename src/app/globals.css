@@ -24,3 +24,15 @@ canvas {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 }
+/* Remove spin buttons from number inputs in Chrome, Safari, Edge, Opera */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Remove spin buttons from number inputs in Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
