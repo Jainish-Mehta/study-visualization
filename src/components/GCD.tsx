@@ -327,12 +327,12 @@ export default function GCDArena() {
                     <div className="flex items-center gap-8 bg-black/60 p-8 rounded-3xl border border-white/10 shadow-2xl">
                         <div className="flex flex-col items-center">
                             <label className="text-emerald-400 font-bold mb-2 tracking-widest">FIGHTER A</label>
-                            <input type="number" min="1" value={inputA} onChange={e => handleInputChange(setInputA, e.target.value)} className="w-32 bg-emerald-950/30 border-2 border-emerald-500/50 rounded-xl py-4 text-center text-white font-black text-4xl outline-none focus:border-emerald-400 transition-colors" />
+                            <input type="number" min="1" value={inputA} onChange={e => handleInputChange(setInputA, e.target.value)} className="w-32 border-2 rounded-xl py-4 text-center text-white font-black text-4xl outline-none focus:border-emerald-400 transition-colors" />
                         </div>
                         <span className="text-white/20 text-5xl font-black italic">VS</span>
                         <div className="flex flex-col items-center">
                             <label className="text-amber-400 font-bold mb-2 tracking-widest">FIGHTER B</label>
-                            <input type="number" min="1" value={inputB} onChange={e => handleInputChange(setInputB, e.target.value)} className="w-32 bg-amber-950/30 border-2 border-amber-500/50 rounded-xl py-4 text-center text-white font-black text-4xl outline-none focus:border-amber-400 transition-colors" />
+                            <input type="number" min="1" value={inputB} onChange={e => handleInputChange(setInputB, e.target.value)} className="w-32 border-2 rounded-xl py-4 text-center text-white font-black text-4xl outline-none focus:border-amber-400 transition-colors" />
                         </div>
                     </div>
                     <button onClick={startFight} className="mt-12 bg-white text-black px-12 py-4 rounded-full font-black text-2xl tracking-widest uppercase hover:scale-105 hover:bg-slate-200 transition-all active:scale-95 shadow-[0_0_40px_rgba(255,255,255,0.3)]">FIGHT!</button>

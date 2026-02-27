@@ -1,6 +1,6 @@
 "use client";
 import StudyCanvas from "@/components/StudyCanvas";
-import { AreaChart, Circle, CircleDashed, Divide, Globe, ListOrdered, RotateCw } from "lucide-react";
+import { AreaChart, Calculator, Circle, CircleDashed, Divide, Globe, ListOrdered, RotateCw, Shapes } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function Home() {
@@ -10,6 +10,8 @@ export default function Home() {
   const handleGCDRoute = () => router.push("/GCD");
   const handleShapeRoute = () => router.push("/Shapes");
   const handleQueueRoute = () => router.push("/Queue");
+  const handleCalculusRoute = () => router.push("/Calculus");
+  const handleGeometryRoute = () => router.push("/Geometry");
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
@@ -48,6 +50,22 @@ export default function Home() {
             title="Circular Queue"
           >
             <CircleDashed className="w-6 h-6 text-blue-500 group-hover:animate-pulse" />
+          </button>
+
+          <button 
+            className="bg-green-200 rounded-2xl p-4 shadow-sm hover:scale-105 hover:bg-blue-300 transition-all flex items-center justify-center group"
+            onClick={handleCalculusRoute}
+            title="Calculus Visualizer"
+          >
+            <Calculator className="w-6 h-6 text-blue-500 group-hover:animate-pulse" />
+          </button>
+
+          <button 
+            className="bg-green-200 rounded-2xl p-4 shadow-sm hover:scale-105 hover:bg-blue-300 transition-all flex items-center justify-center group"
+            onClick={handleGeometryRoute}
+            title="Geometry"
+          >
+            <Shapes className="w-6 h-6 text-blue-500 group-hover:animate-pulse" />
           </button>
 
         </div>

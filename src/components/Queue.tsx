@@ -3,15 +3,16 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { ContactShadows, OrbitControls, Html, RoundedBox, Grid, Sparkles, Float, Ring } from '@react-three/drei'
 import * as THREE from 'three'
 import { useState, useRef, Suspense, useMemo } from 'react'
+import { ArrowDown, ArrowDown01, ChevronDown, ChevronUp } from 'lucide-react'
 
 const MAX_SIZE = 8;
 const RADIUS = 4.5;
 
 // --- 1. 3D MEMORY SLOT COMPONENT ---
-function MemorySlot({ 
-  index, value, isFront, isRear 
-}: { 
-  index: number, value: number | null, isFront: boolean, isRear: boolean 
+function MemorySlot({
+  index, value, isFront, isRear
+}: {
+  index: number, value: number | null, isFront: boolean, isRear: boolean
 }) {
   const dataCoreRef = useRef<THREE.Mesh>(null!);
   const glassRef = useRef<THREE.Mesh>(null!);
@@ -21,7 +22,7 @@ function MemorySlot({
   // Mathematical positioning for a perfect circle on the XZ plane
   const angle = (index / MAX_SIZE) * Math.PI * 2;
   const x = Math.sin(angle) * RADIUS;
-  const z = -Math.cos(angle) * RADIUS; 
+  const z = -Math.cos(angle) * RADIUS;
 
   useFrame((state, delta) => {
     // 1. Animate Data Core (Scale up when value exists, down when null)
@@ -55,8 +56,8 @@ function MemorySlot({
     <group position={[x, 0, z]}>
       {/* The Glass Memory Bank */}
       <RoundedBox ref={glassRef} args={[1.5, 1.5, 1.5]} radius={0.1} smoothness={4} castShadow receiveShadow>
-        <meshPhysicalMaterial 
-          color="#0ea5e9" metalness={0.9} roughness={0.1} 
+        <meshPhysicalMaterial
+          color="#0ea5e9" metalness={0.9} roughness={0.1}
           transmission={0.9} thickness={0.5} // High-end glass effect
           emissive="#0ea5e9" emissiveIntensity={0.05} transparent opacity={0.6}
         />
@@ -103,11 +104,13 @@ export default function CircularQueueVisualizer() {
   const [queue, setQueue] = useState<(number | null)[]>(Array(MAX_SIZE).fill(null));
   const [front, setFront] = useState(-1);
   const [rear, setRear] = useState(-1);
-  
+
+  const [isActive, setIsActive] = useState(false);
+
   // UI State
   const [inputValue, setInputValue] = useState(Math.floor(Math.random() * 99) + 1);
   const [logMsg, setLogMsg] = useState("System Initialized. Memory Empty.");
-  const [logColor, setLogColor] = useState("text-emerald-400");
+  const [logColor, setLogColor] = useState("text-white");
 
   const isFull = (front === 0 && rear === MAX_SIZE - 1) || (front === rear + 1);
   const isEmpty = front === -1;
@@ -175,11 +178,11 @@ export default function CircularQueueVisualizer() {
   };
 
   return (
-    <div className="fixed inset-0 w-screen h-screen bg-[#020205] overflow-hidden font-sans select-none z-0"> 
+    <div className="fixed inset-0 w-screen h-screen bg-[#020205] overflow-hidden font-sans select-none z-0">
       {/* UI: TOP HEADER */}
       <div className="absolute top-0 left-0 right-0 z-50 p-8 flex justify-between items-start pointer-events-none">
         <div className="bg-black/40 backdrop-blur-md p-6 rounded-3xl border border-white/5 shadow-2xl">
-          <h1 className="text-5xl font-black text-transparent bg-clip-text bg-linear-to-r from-sky-400 to-indigo-500 tracking-tighter mb-1 uppercase">
+          <h1 className="text-5xl font-black text-transparent bg-clip-text bg-white tracking-tighter mb-1 uppercase">
             Circular Queue
           </h1>
           <p className="text-white/40 tracking-[0.4em] uppercase text-[10px] font-bold">
@@ -196,55 +199,70 @@ export default function CircularQueueVisualizer() {
             </div>
             <div>
               <p className="text-white/30 text-[10px] tracking-[0.2em] uppercase font-bold">Status</p>
-              <p className={`font-black text-xl tracking-widest uppercase ${isFull ? 'text-red-500 animate-pulse' : isEmpty ? 'text-slate-500' : 'text-sky-400'}`}>
+              <p className={`font-black text-xl tracking-widest uppercase ${isFull ? 'text-red-500 animate-pulse' : isEmpty ? 'text-slate-500' : 'text-white'}`}>
                 {isFull ? 'FULL' : isEmpty ? 'EMPTY' : 'ACTIVE'}
               </p>
             </div>
             <div className="col-span-2 h-px bg-white/10" />
-            <div>
-              <p className="text-emerald-500/80 text-[10px] tracking-[0.2em] uppercase font-bold">Front Ptr</p>
-              <p className="text-emerald-400 font-black text-2xl font-mono">{front === -1 ? 'NULL' : `[${front}]`}</p>
-            </div>
-            <div>
-              <p className="text-fuchsia-500/80 text-[10px] tracking-[0.2em] uppercase font-bold">Rear Ptr</p>
-              <p className="text-fuchsia-400 font-black text-2xl font-mono">{rear === -1 ? 'NULL' : `[${rear}]`}</p>
-            </div>
+            {isActive && (
+              <>
+                <div>
+                  <p className="text-emerald-500/80 text-[10px] tracking-[0.2em] uppercase font-bold">
+                    Front Ptr
+                  </p>
+                  <p className="text-emerald-400 font-black text-2xl font-mono">
+                    {front === -1 ? "NULL" : `[${front}]`}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-fuchsia-500/80 text-[10px] tracking-[0.2em] uppercase font-bold">
+                    Rear Ptr
+                  </p>
+                  <p className="text-fuchsia-400 font-black text-2xl font-mono">
+                    {rear === -1 ? "NULL" : `[${rear}]`}
+                  </p>
+                </div>
+              </>
+            )}
           </div>
+          <button className='w-full flex items-center justify-center'>
+            {isActive ? <ChevronUp onClick={() => setIsActive(!isActive)} className="text-white" /> : <ChevronDown onClick={() => setIsActive(!isActive)} className="text-white" />}
+          </button>
         </div>
       </div>
 
       {/* UI: BOTTOM CONTROL PANEL */}
       <div className="absolute bottom-8 left-0 right-0 z-50 flex flex-col items-center pointer-events-none">
-        
+
         {/* System Log */}
         <div className="mb-6 px-8 py-3 bg-black/50 backdrop-blur-md rounded-full border border-white/5">
           <p className={`font-mono text-sm tracking-widest uppercase font-bold ${logColor} transition-colors duration-300`}>
-             {logMsg}
+            {logMsg}
           </p>
         </div>
 
         {/* Controls */}
         <div className="flex gap-4 pointer-events-auto bg-black/60 backdrop-blur-xl p-4 rounded-3xl border border-white/10 shadow-2xl">
-          
+
           <div className="flex bg-white/5 rounded-2xl p-2 border border-white/5">
-            <input 
-              type="number" value={inputValue} 
-              onChange={e => setInputValue(Number(e.target.value) || 0)} 
-              className="w-16 p-2 mr-1 text-center text-white bg-blue-400 rounded-lg font-black text-xl outline-none font-mono" 
+            <input
+              type="number" value={inputValue}
+              onChange={e => setInputValue(Number(e.target.value) || 0)}
+              className="w-16 p-2 mr-1 text-center text-white bg-blue-900 rounded-lg font-black text-xl outline-none font-mono"
             />
-            <button 
+            <button
               onClick={enqueue}
               disabled={isFull}
-              className={`px-8 py-3 rounded-xl font-black tracking-[0.2em] uppercase transition-all ${isFull ? 'bg-white/10 text-white/30 cursor-not-allowed' : 'bg-fuchsia-500 text-white hover:bg-fuchsia-400 active:scale-95 shadow-[0_0_20px_rgba(217,70,239,0.3)]'}`}
+              className={`px-8 py-3 rounded-xl font-black tracking-[0.2em] uppercase transition-all ${isFull ? 'bg-white/10 text-white/30 cursor-not-allowed' : 'bg-fuchsia-900 text-white hover:bg-fuchsia-600 active:scale-95 shadow-[0_0_20px_rgba(217,70,239,0.3)]'}`}
             >
               Enqueue
             </button>
           </div>
 
-          <button 
+          <button
             onClick={dequeue}
             disabled={isEmpty}
-            className={`px-10 py-3 rounded-2xl font-black tracking-[0.2em] uppercase transition-all ${isEmpty ? 'bg-white/10 text-white/30 cursor-not-allowed' : 'bg-emerald-500 text-black hover:bg-emerald-400 active:scale-95 shadow-[0_0_20px_rgba(16,185,129,0.3)]'}`}
+            className={`px-10 py-3 rounded-2xl font-black tracking-[0.2em] uppercase transition-all ${isEmpty ? 'bg-white/10 text-white/30 cursor-not-allowed' : 'bg-emerald-900 text-white hover:bg-emerald-600 active:scale-95 shadow-[0_0_20px_rgba(16,185,129,0.3)]'}`}
           >
             Dequeue
           </button>
@@ -257,16 +275,16 @@ export default function CircularQueueVisualizer() {
           <ambientLight intensity={1.5} />
           <directionalLight position={[5, 15, 10]} intensity={2} color="#ffffff" />
           <pointLight position={[0, 5, 0]} intensity={3} color="#0ea5e9" distance={15} />
-          
+
           <group position={[0, -1, 0]}>
             {/* Render 8 Memory Slots in a Circle */}
             {queue.map((val, i) => (
-              <MemorySlot 
-                key={i} 
-                index={i} 
-                value={val} 
-                isFront={i === front} 
-                isRear={i === rear} 
+              <MemorySlot
+                key={i}
+                index={i}
+                value={val}
+                isFront={i === front}
+                isRear={i === rear}
               />
             ))}
 
@@ -278,16 +296,16 @@ export default function CircularQueueVisualizer() {
 
             {/* Cyberspace Environment Details */}
             <Sparkles count={100} scale={15} size={2} speed={0.2} opacity={0.2} color="#0ea5e9" />
-            <Grid 
-              position={[0, -2, 0]} infiniteGrid fadeDistance={50} 
-              sectionColor="#0ea5e9" sectionThickness={1} cellColor="#0ea5e9" cellThickness={0.5} 
+            <Grid
+              position={[0, -2, 0]} infiniteGrid fadeDistance={50}
+              sectionColor="#0ea5e9" sectionThickness={1} cellColor="#0ea5e9" cellThickness={0.5}
               args={[10, 10]}
             />
             <ContactShadows position={[0, -1.9, 0]} opacity={0.8} scale={30} blur={2} far={10} color="#000000" />
           </group>
 
-          <OrbitControls 
-            makeDefault enableZoom={true} minDistance={8} maxDistance={50} 
+          <OrbitControls
+            makeDefault enableZoom={true} minDistance={8} maxDistance={50}
             maxPolarAngle={Math.PI / 2 - 0.1} autoRotate autoRotateSpeed={0.5}
             target={[0, 0, 0]}
           />

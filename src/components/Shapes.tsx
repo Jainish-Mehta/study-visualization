@@ -213,28 +213,23 @@ export default function Shapes() {
       </div>
 
       {/* UI: CONTROL PANEL (BOTTOM LEFT) */}
-      <div className="absolute bottom-12 left-12 z-50 bg-black/60 backdrop-blur-xl border border-white/10 p-8 rounded-4xl shadow-2xl pointer-events-auto">
-        <p className="text-white/40 text-[10px] tracking-[0.3em] uppercase mb-6 font-bold flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          Define Dimensions
-        </p>
-        
+      <div className="absolute bottom-12 left-12 z-50 bg-black/60 backdrop-blur-xl border border-white/10 p-8 rounded-4xl shadow-2xl pointer-events-auto">    
         <div className="flex gap-8 mb-8">
           <div className="flex flex-col relative group">
-            <label className="text-emerald-400 font-bold mb-3 text-xs tracking-widest uppercase">Base (A)</label>
+            <label className="text-white font-bold mb-3 text-xs tracking-widest uppercase">Base (A)</label>
             <input 
               type="number" min="1" value={inputA} 
               onChange={e => handleInputChange(setInputA, e.target.value)} 
-              className="w-24 bg-emerald-950/20 border border-emerald-500/30 rounded-xl py-3 text-center text-white font-black text-3xl outline-none focus:border-emerald-400 focus:bg-emerald-900/40 transition-all shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]" 
+              className="w-24 border  rounded-xl py-3 text-center text-white font-black text-3xl outline-none   transition-all shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]" 
             />
           </div>
           
           <div className="flex flex-col relative group">
-            <label className="text-blue-400 font-bold mb-3 text-xs tracking-widest uppercase">Height (B)</label>
+            <label className="text-white font-bold mb-3 text-xs tracking-widest uppercase">Height (B)</label>
             <input 
               type="number" min="1" value={inputB} 
               onChange={e => handleInputChange(setInputB, e.target.value)} 
-              className="w-24 bg-blue-950/20 border border-blue-500/30 rounded-xl py-3 text-center text-white font-black text-3xl outline-none focus:border-blue-400 focus:bg-blue-900/40 transition-all shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]" 
+              className="w-24  border  rounded-xl py-3 text-center text-white font-black text-3xl outline-none  transition-all shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]" 
             />
           </div>
         </div>

@@ -50,7 +50,7 @@ function Scene({ data, onSelectCity }: { data: any[], onSelectCity: (city: any) 
       <directionalLight position={[-5, 5, 5]} intensity={2} />
       
       {/* Base Earth: Clear and visible */}
-      <Sphere args={[5, 64, 64]}>
+      <Sphere args={[5,128, 128]}>
         <meshStandardMaterial 
           map={earthTexture} 
           roughness={1} 
@@ -60,7 +60,7 @@ function Scene({ data, onSelectCity }: { data: any[], onSelectCity: (city: any) 
 
       {/* Elevated Glowing Shell */}
       {heatmapTexture && (
-        <Sphere args={[5.05, 64, 64]}>
+        <Sphere args={[5.05, 128, 128]}>
           <meshStandardMaterial 
             map={heatmapTexture}
             displacementMap={heatmapTexture}
